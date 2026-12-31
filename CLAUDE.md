@@ -2,7 +2,7 @@
 
 Developer-facing notes for a Claude Code session working inside this repo. End users should read `README.md` instead.
 
-Waraq is a shipped macOS 14+ animated wallpaper app (Swift 5.10, SwiftUI + AppKit). v1.0.0 is released. Treat the codebase as production: any change should keep the existing tests green and the signed-and-notarized release pipeline reproducible.
+Waraq is a shipped macOS 14+ animated wallpaper app (Swift 5.10, SwiftUI + AppKit). v1.0.1 is the current version. Treat the codebase as production: any change should keep the existing tests green and the signed-and-notarized release pipeline reproducible.
 
 ## Repo layout
 
@@ -107,7 +107,7 @@ Key invariants:
 
 Privacy is a contract with users. The README states zero outbound traffic unless the user explicitly searches the Gallery. Code changes must respect this:
 
-- The only network egress points are `Core/Gallery/PixabayClient.swift`, `PexelsClient.swift`, `NASAClient.swift`, and `GalleryDownloader.swift`.
+- The only network egress points are `Core/Gallery/PixabayClient.swift`, `PexelsClient.swift`, `NASAClient.swift`, and `GalleryDownloader.swift`, plus `Core/UpdateChecker.swift` (one GitHub releases request, only when the user clicks Check now).
 - "Browse Web" cards must continue to open URLs in the user's default browser via `NSWorkspace.open`. Do not fetch, scrape, mirror, or proxy content from MotionBGs, MoeWalls, MyLiveWallpapers, or Wallsflow.
 - API keys (Pixabay, Pexels) live in `APIKeyStore.swift` (UserDefaults). NASA needs no key.
 - No telemetry. No analytics. No phone-home. Do not add any.
