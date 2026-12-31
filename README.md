@@ -46,10 +46,11 @@ The only outbound network activity Waraq ever does is:
 
 - API calls to **Pixabay**, **Pexels**, or **NASA** - only when **you** type a search and click Search in the Gallery tab
 - HTTP downloads of the specific wallpaper file you choose to add to your library
+- One request to **GitHub** for the latest Waraq release number - only when **you** click Check now in Settings > General
 
 That's it. Nothing else. Ever.
 
-If you never use the Gallery, Waraq makes **zero outbound connections**. Open the app, set a wallpaper from your own files, close Settings - no network traffic at all.
+If you never use the Gallery or click Check now, Waraq makes **zero outbound connections**. Open the app, set a wallpaper from your own files, close Settings - no network traffic at all.
 
 The Browse Web tab opens links in your **default browser**. Waraq doesn't fetch anything from those sites. The browser does its thing, you download manually, drag the file in.
 

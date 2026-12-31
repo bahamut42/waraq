@@ -33,6 +33,7 @@ struct GeneralPane: View {
     private var pauseInLowPowerMode: Bool = true
     @AppStorage("appAppearance") private var appAppearance: String = "system"
     @AppStorage("updateChannel") private var updateChannel: String = "stable"
+    @State private var updateStatus: UpdateStatus = .idle
 
     var body: some View {
         ScrollView {
@@ -122,20 +123,43 @@ struct GeneralPane: View {
                         .frame(width: 110)
                     }
                     Divider()
-                    SettingRow(
-                        title: "Check for updates",
-                        sublabel: "Waraq is up to date"
-                    ) {
-                        Button("Check now") {
-                            // Phase 7 wires Sparkle. For now, no-op.
-                        }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
-                    }
+                    updateCheckRow
                 }
             }
             .padding(.horizontal, 28)
             .padding(.vertical, 24)
+        }
+    }
+
+    private var updateCheckRow: some View {
+        SettingRow(title: "Check for updates", sublabel: updateMessage) {
+            HStack(spacing: 8) {
+                if case let .available(_, page) = updateStatus {
+                    Button("View release") {
+                        NSWorkspace.shared.open(page)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.small)
+                }
+                Button("Check now") {
+                    updateStatus = .checking
+                    Task { updateStatus = await UpdateChecker().check() }
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                .disabled(updateStatus == .checking)
+            }
+        }
+    }
+
+    private var updateMessage: String {
+        let installed = UpdateChecker.installedVersion
+        return switch updateStatus {
+        case .idle: "You have version \(installed)"
+        case .checking: "Checking GitHub…"
+        case .upToDate: "Waraq \(installed) is up to date"
+        case let .available(version, _): "Version \(version) is available. You have \(installed)."
+        case let .failed(error): error.message
         }
     }
 
