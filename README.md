@@ -72,7 +72,7 @@ Or follow the quick instructions below. Two ways to install Waraq on your Mac â€
 
 ### Option 1: DMG (drag and drop)
 
-1. Download `Waraq-1.0.0.dmg` from the [latest Release](https://github.com/bahamut42/waraq/releases)
+1. Download `Waraq-1.0.1.dmg` from the [latest Release](https://github.com/bahamut42/waraq/releases)
 2. Double-click the downloaded file
 3. Drag the Waraq icon onto the Applications folder
 4. Eject the disk image
@@ -80,7 +80,7 @@ Or follow the quick instructions below. Two ways to install Waraq on your Mac â€
 
 ### Option 2: PKG (guided installer)
 
-1. Download `Waraq-1.0.0.pkg` from the [latest Release](https://github.com/bahamut42/waraq/releases)
+1. Download `Waraq-1.0.1.pkg` from the [latest Release](https://github.com/bahamut42/waraq/releases)
 2. Double-click to launch the installer
 3. Follow the wizard (Continue â†’ agree to GPL v3 â†’ Install)
 4. Waraq is installed to Applications
